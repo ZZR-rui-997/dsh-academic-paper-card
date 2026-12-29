@@ -1,0 +1,37 @@
+# absorbed-registry.yaml — paper-card 能力吸收登记表
+# 规则: 每条吸收 = 来源 + 位置 + 形态；此后每次吸收必须在此追加一行，否则不算完成。
+
+registry:
+  - source: nature-shared (WorkBuddy, core 11 md)
+    date: 2026-12-02
+    form: 依赖修复（DSH 本地镜像）
+    at: absorbed/terminology-ledger.md（2026-12-21 发布版：随包内置，manifest 已改指向包内）
+    disposition: manifest.yaml:9 的 ../nature-shared/core 四件依赖由此接通；
+      保留行以记录断链修复，巡检时与源目录 diff
+  # ---- 2026-12-02 第二阶段（goal-85cd7310）：GitHub 高星调研后资产级吸收 ----
+  - source: 917Dhj/DeepPaperNote (GitHub ★1,468, MIT, 2026-12-01 活跃)
+    date: 2026-12-02
+    form: 可执行资产整包（十步流水线 + 证据优先机制 + 结构化 lint 脚本）
+    at: absorbed/deeppapernote/（SKILL.md 22148B + references×15 + scripts×17 约 490KB）
+    asset_files:
+      - absorbed/deeppapernote/SKILL.md（十步：Save Target Admission → Figure Plan →
+        Figure/Table Decisions → Synthesis Bundle → Note Plan → Grounding Lint →
+        Final Note Lint → Final Quality Review → Final Readability Review → Formal Save）
+      - absorbed/deeppapernote/references/（paper-types.md 等 15 文）
+      - absorbed/deeppapernote/scripts/（lint_note.py 77749B / lint_grounding.py 29858B /
+        build_synthesis_bundle.py 25122B / extract_pdf_assets.py 64880B /
+        write_obsidian_note.py 51121B / run_state.py 53718B 等 18 文）
+    usage: 深读单篇论文时按其十步流水线执行；Grounding Lint（每条结论必须能指回
+      *_raw_sections.jsonl 证据）并入本 skill 的证据链分析；Core Standard 七问
+      （含 what the paper does NOT prove）并入局限性与研究启发条目
+    note: 原仓 references/workflow.md 与 materialize_figure_asset.py 不存在
+      （SKILL.md 引用与仓库状态一致，非漏抓）；整包 >50MB 故未下 assets
+  - source: flyer-Li/paper-analyst (GitHub ★76, MIT)
+    date: 2026-12-02
+    form: 可执行资产（输出 schema + 论文类型评分表 + 质量清单 + PDF 抽取脚本）
+    at: absorbed/paper-analyst/
+    asset_files:
+      - absorbed/paper-analyst/references/{output-schema.md 3396B, paper-type-rubric.md 1794B, quality-checklist.md 2540B}
+      - absorbed/paper-analyst/scripts/{extract_pdf_figures.py, extract_pdf_meta.py}
+    usage: output-schema.md 作结构化深读卡字段口径参照；extract_pdf_meta.py
+      作 PDF 元数据抽取后备工具
