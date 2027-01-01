@@ -157,3 +157,8 @@ If the auditor itself cannot run, state that failure and manually apply only its
 - Use `nature-paper2ppt` when the requested end product is a presentation.
 
 Do not silently switch the requested Paper Card into any of these outputs.
+
+## 自检测试（标准库可跑）
+
+- 纯标准库 `unittest` 直接运行：`python -B -m unittest discover -s tests -p test_prepare_paper.py`（覆盖卡片准备与字段契约）。
+- `tests/test_audit_page_ranges.py` 使用了 `pytest.mark.parametrize`，需先在测试环境安装 `pytest` 后用 `pytest tests/test_audit_page_ranges.py` 运行（未装 `pytest` 的 Python 环境不要直接 import 它）。

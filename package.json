@@ -1,6 +1,6 @@
 {
   "name": "dsh-academic-paper-card",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Source-grounded deep-reading paper cards: one stable Sections 01-16 structure, paper-type-aware checks, evidence-first synthesis with grounding lint and quality audit.",
   "type": "module",
   "license": "MIT",
@@ -39,6 +39,9 @@
     "README.md",
     "README.zh.md",
     "THIRD_PARTY.md",
-    "LICENSE"
+    "LICENSE",
+    "!**/*.pyc",
+    "!**/__pycache__",
+    "!skills/**/assets/case-gallery/**"
   ]
 }

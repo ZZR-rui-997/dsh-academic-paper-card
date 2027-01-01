@@ -20,7 +20,7 @@ registry:
       - absorbed/deeppapernote/references/（paper-types.md 等 15 文）
       - absorbed/deeppapernote/scripts/（lint_note.py 77749B / lint_grounding.py 29858B /
         build_synthesis_bundle.py 25122B / extract_pdf_assets.py 64880B /
-        write_obsidian_note.py 51121B / run_state.py 53718B 等 18 文）
+        write_obsidian_note.py 51121B / run_state.py 53718B 等 17 文）
     usage: 深读单篇论文时按其十步流水线执行；Grounding Lint（每条结论必须能指回
       *_raw_sections.jsonl 证据）并入本 skill 的证据链分析；Core Standard 七问
       （含 what the paper does NOT prove）并入局限性与研究启发条目
